@@ -38,6 +38,7 @@
 import { ref } from "vue";
 import api from "../axios";
 import router from "../router";
+import { fetchUser } from "../stores/userStore"; // userStore থেকে import করুন
 
 const name = ref("");
 const email = ref("");
@@ -57,10 +58,11 @@ const registerUser = async () => {
     reload.value = false;
     message.value = "Registration Successful!";
     // <-- redirect
-    router.push("/home");
+
+    router.push("/");
+    await fetchUser(); // userStore থেকে import করুন
   } catch (error) {
     message.value = error.response?.data?.message || "Registration Failed!";
-    
   }
 };
 </script>

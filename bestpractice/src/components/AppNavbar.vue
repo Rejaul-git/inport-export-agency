@@ -30,16 +30,16 @@
         </div>
         <div class="col-4 d-flex justify-content-end">
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
+            <li v-if="!user" class="nav-item">
               <router-link to="/register" class="navbar-brand">Sign Up</router-link>
             </li>
-            <li class="nav-item">
+            <li v-if="!user" class="nav-item">
               <router-link to="/login" class="navbar-brand">Sign In</router-link>
             </li>
-            <li class="nav-item">
-              <router-link to="/logout" class="navbar-brand">Logout</router-link>
+            <li v-if="user" class="nav-item">
+              <a @click="logoutUser" class="navbar-brand" style="cursor: pointer">Logout</a>
             </li>
-            <li class="nav-item">
+            <li v-if="user" class="nav-item">
               <router-link to="/Profile" class="navbar-brand">Profile</router-link>
             </li>
           </ul>
@@ -51,9 +51,14 @@
 
 <script setup>
 // Navbar component
+import { user } from "../stores/userStore";
 import { RouterLink } from "vue-router";
-// এখন কোনো script প্রয়োজন নেই।
-// যদি পরে reactive বা props লাগবে, তখন যোগ করা যাবে।
+console.log(user);
+
+const logoutUser = () => {
+  localStorage.removeItem("token");
+  user.value = null;
+};
 </script>
 
 <style scoped>

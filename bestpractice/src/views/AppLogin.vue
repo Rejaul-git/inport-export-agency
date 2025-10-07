@@ -31,6 +31,7 @@
 import { ref } from "vue";
 import api from "../axios";
 import router from "../router";
+import { fetchUser } from "../stores/userStore"; // userStore থেকে import করুন
 
 const email = ref("");
 const password = ref("");
@@ -48,7 +49,9 @@ const loginUser = async () => {
     message.value = "Login Successful!";
     // <-- redirect
     reload.value = false;
-    router.push("/home");
+    // userStore থেকে import করুন
+    router.push("/");
+    await fetchUser();
   } catch (error) {
     message.value = "Invalid Credentials! " + error.response.data.message;
   }

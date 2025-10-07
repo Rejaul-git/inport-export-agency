@@ -25,10 +25,10 @@ const routes = [
   },
   { path: "/login", component: Login },
   { path: "/register", component: Register },
-  {
-    path: "/logout",
-    redirect: "/",
-  },
+  // {
+  //   path: "/logout",
+  //   redirect: "/",
+  // },
   {
     path: "/profile",
     component: Profile,
